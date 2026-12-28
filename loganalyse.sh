@@ -56,10 +56,8 @@ calculate_status_counts() {
     
     echo "----------------------------------------"
     echo "HTTP Status Responses:"
-    echo "  2xx (Success):     $status_2xx"
-    echo "  3xx (Redirection): $status_3xx"
-    echo "  4xx (Client Error):$status_4xx"
-    echo "  5xx (Server Error):$status_5xx"
+    echo "2xx / 3xx: $status_2xx / $status_3xx"
+    echo "4xx / 5xx: $status_4xx / $status_5xx"
     echo "========================================"
 
 }
