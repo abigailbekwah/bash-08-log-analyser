@@ -4,12 +4,14 @@ if [ -z "$1" ]; then
     echo "Usage: $0 LOGFILE" >&2
     exit 1
 fi 
+
+LOGFILE="$1"
+
 # check if the log file was provided and if it exist or  it's readable
 if [ ! -f "$LOGFILE" ] || [ ! -r "$LOGFILE" ]; then
     echo "Error: file $LOGFILE is missing or unreadable" >&2
     exit 1
 fi 
-    LOGFILE="$1"
 
 if [ ! -s "$LOGFILE" ]; then
     echo "========================================"
@@ -51,15 +53,16 @@ calculate_status_counts() {
     status_3xx=$(awk '$9 ~ /^3/ {print $9}' "$LOGFILE" | wc -l)
     status_4xx=$(awk '$9 ~ /^4/ {print $9}' "$LOGFILE" | wc -l)
     status_5xx=$(awk '$9 ~ /^5/ {print $9}' "$LOGFILE" | wc -l)
+    
+    echo "----------------------------------------"
+    echo "HTTP Status Responses:"
+    echo "  2xx (Success):     $status_2xx"
+    echo "  3xx (Redirection): $status_3xx"
+    echo "  4xx (Client Error):$status_4xx"
+    echo "  5xx (Server Error):$status_5xx"
+    echo "========================================"
 
 }
-echo "----------------------------------------"
-echo "HTTP Status Responses:"
-echo "  2xx (Success):     $status_2xx"
-echo "  3xx (Redirection): $status_3xx"
-echo "  4xx (Client Error):$status_4xx"
-echo "  5xx (Server Error):$status_5xx"
-echo "========================================"
 
 print_top_pages() {
     echo "----------------------------------------"
@@ -68,8 +71,8 @@ print_top_pages() {
     awk '{print $7}' "$LOGFILE" | sort | uniq -c | sort -rn | head -n 5
 }
 
-print_top_(){
-echo "----------------------------------------"
+print_top_ips(){
+    echo "----------------------------------------"
     echo "Top 5 Most Frequent IP Addresses:"
     echo "Count | IP Address"
     awk '{print $1}' "$LOGFILE" | sort | uniq -c | sort -rn | head -n 5
