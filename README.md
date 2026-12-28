@@ -23,7 +23,7 @@ The Rebase website was slow yesterday, and some students say the application pag
 
 ## screenshot
 
-![bash script] ![alt text](<asset/images/Screenshot From 2026-11-02 17-38-04.png>)
+ ![alt text](<asset/images/Screenshot From 2026-11-02 17-38-04.png>)
 
 ## Features
 
@@ -40,9 +40,11 @@ clone the repository
 
 ```bash
 git clone https://github.com/abigailbekwah/bash-08-log-analyser.git
-- chmod +x loganalyse.sh
-- ./loganalyse.sh
 ```
+
+chmod +x loganalyse.sh
+ ./loganalyse.sh LOGFILE
+./loganalyse.sh access.log
 
 ## Challenges Faced
 
@@ -67,4 +69,3 @@ Junior bash developer
 👨🏽‍💻 Email: <abigailbekwah@gmail.com>​
 
 🌍 Based in Cameroon | Open to remote opportunities
-Was able to understand the question at a point
