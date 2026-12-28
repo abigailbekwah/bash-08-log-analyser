@@ -12,7 +12,7 @@ pages=(/index.html /index.html /index.html /programs.html /admissions.html
 agents=("Mozilla/5.0" "Mozilla/5.0" "Mozilla/5.0" "curl/8.5.0" "Googlebot/2.1")
 sec=$(( 7 * 3600 ))
 # the day starts at 07:00
-for (( i = 0; i < lines; i )); do
+for (( i = 0; i < lines; i++ )); do
 (( sec += RANDOM % 16 ))
 (( sec > 86399 )) && sec=86399
 ip="${ips[RANDOM % ${#ips[@]}]}"

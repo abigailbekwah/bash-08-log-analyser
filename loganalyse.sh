@@ -37,6 +37,7 @@ total_mb=$(awk -v bytes="${total_bytes:-0}" 'BEGIN {printf "%.1f", bytes / (1024
  
     echo "Total Data Sent:     ${total_mb} MB"
 }
+
 calculate_traffic_summary() {
     local total_requests
     local unique_ips
